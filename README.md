@@ -18,10 +18,12 @@ Isinya:
 
 ## Menjalankan
 
+Butuh Node.js dan npm.
+
 ```bash
 npm install
 npm run dev      # server pengembangan → http://localhost:5173
-npm run build    # cek tipe + bundel ke dist/
+npm run build    # cek tipe (tsc) + bundel ke dist/
 npm run preview  # pratinjau hasil build
 ```
 
@@ -83,9 +85,10 @@ Tambah objek baru di array `FAKULTAS` dan atur koordinat `peta` (ilustratif, sat
    - Framework Preset: **Vite**
    - Build Command: `npm run build`
    - Output Directory: `dist`
-4. Klik **Deploy**. Karena router memakai hash, tidak ada konfigurasi
-   *rewrites*/*redirects* yang perlu ditambahkan — `vercel.json` di repo ini
-   hanya memuat header dasar.
+4. Klik **Deploy**. Tidak ada pengaturan tambahan yang perlu diisi:
+   `vercel.json` di repo ini sudah memuat *rewrite* semua rute ke `index.html`
+   (agar tautan bersih seperti `/peta` tetap terbuka), *cache* untuk folder
+   `/assets/`, dan header keamanan dasar.
 
 Alternatif statis: jalankan `npm run build`, lalu unggah isi folder `dist/`
 ke hosting apa pun.
@@ -123,6 +126,6 @@ bagian bawah tiap halaman fakultas.
 ## Teknologi
 
 React 19 · TypeScript · Vite · react-three-fiber + drei (Three.js) · framer-motion ·
-react-router-dom · Google Fonts (Fraunces, Plus Jakarta Sans, Noto Serif Javanese)
+react-router-dom · Google Fonts (DM Sans, Noto Serif Javanese)
 
 Dibuat untuk keperluan edukatif non-komersial.
